@@ -1,15 +1,6 @@
 
 # ✨ ExpenseFlow — Personal Finance Manager
 
-\<p align="center">
-&#x20; \<strong>Track Smart. Spend Wise. Stay in Control.\</strong>
-\</p>
-
-\<p align="center">   A modern full-stack expense management application built to simplify personal finance tracking through interactive dashboards, real-time data management, and insightful visualizations. \</p>
-
-\<p align="center">   ![Java]\([https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk](https://img.shields.io/badge/Java-25-orange?style=for-the-badge\&logo=openjdk))   ![Spring Boot]\([https://img.shields.io/badge/Spring%20Boot-4.2.0-brightgreen?style=for-the-badge&logo=springboot](https://img.shields.io/badge/Spring%20Boot-4.2.0-brightgreen?style=for-the-badge\&logo=springboot))   ![React]\([https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react](https://img.shields.io/badge/React-19-blue?style=for-the-badge\&logo=react))   ![MySQL]\([https://img.shields.io/badge/MySQL-Database-blue?style=for-the-badge&logo=mysql](https://img.shields.io/badge/MySQL-Database-blue?style=for-the-badge\&logo=mysql)) \</p>
-
----
 
 ## 🚀 About the Project
 
@@ -251,10 +242,3 @@ Frontend URL:
 
 ---
 
-\<p align="center">
-&#x20; \<strong>💙 ExpenseFlow — Make Every Expense Count.\</strong>
-\</p>
-
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving it a star!
-\</p>
