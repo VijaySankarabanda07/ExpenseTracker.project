@@ -1,133 +1,181 @@
-◈ The idea
-ExpenseFlow brings your daily spending into one place. Add and manage
-transactions, explore spending patterns through charts, and export the
-records you need --- with React powering the dashboard, Spring Boot
-handling the API, and MySQL storing the data.
-✨ What you can do
-  Feature                             What it offers
-  Dashboard at a glance           Total spending, transaction count,
-and active category count
+# 💰 Expense Tracker
 
-  Expense management              Add, edit, and delete expense
-records
+A full-stack Expense Tracker application built using **Java, Spring Boot, REST APIs, JavaScript, and Axios**. The project helps users manage daily expenses by providing functionality to create, retrieve, update, delete, and filter expense records.
 
-  Visual insights                 Category breakdown pie chart and
-monthly trend bar chart
+## ✨ Key Features
 
-  Find it faster                  Filter by category and sort by
-newest or oldest
+- ➕ **Add Expenses** – Create new expense records.
+- 📋 **View Expenses** – Retrieve all recorded expenses.
+- 🔍 **Search by ID** – Retrieve a specific expense.
+- 🏷️ **Filter by Category** – View expenses belonging to a specific category.
+- ✏️ **Update Expenses** – Modify existing expense records.
+- 🗑️ **Delete Expenses** – Remove unwanted records.
+- 🔗 **API Integration** – Connect the frontend and backend using Axios.
+- 🌐 **CORS Support** – Allow communication between the local frontend and backend.
 
-  CSV export                      Download the visible expense
-records as expenseflow-report.csv
-Helpful feedback                Loading states, success messages,
-error alerts, and retry action
-Each expense can include a title, amount, category, date, payment mode,
-merchant, location, and description.
-🧩 Built with
-  Part         Technology
-  Frontend     React 19, Vite 8, Axios, Recharts, CSS
-Backend      Java 25, Spring Boot 4.2, Spring Web MVC
-Data layer   Spring Data JPA, Hibernate
-Database     MySQL
-🏗️ How it fits together
-┌──────────────────────────────┐
-│       React Dashboard        │
-│      localhost:5173          │
-└──────────────┬───────────────┘
-               │ Axios · REST/JSON
-               ▼
-┌──────────────────────────────┐
-│       Spring Boot API        │
-│      localhost:9999          │
-│                              │
-│  Controller → Service        │
-│       → Repository           │
-└──────────────┬───────────────┘
-               │ Spring Data JPA
-               ▼
-┌──────────────────────────────┐
-│          MySQL               │
-│       batch81                │
-│    expensetracker81          │
-└──────────────────────────────┘
-The backend uses a layered structure so each part has a clear
-responsibility: the Controller handles requests, the Service contains
-business logic, and the Repository works with the database.
-📁 Project structure
-ExpenseFlow/
-├── expensetracker-backend/
-│   ├── src/main/java/com/vijay/expensetracker/
-│   │   ├── controller/
-│   │   ├── model/
-│   │   ├── repo/
-│   │   ├── service/
-│   │   └── ExpensetrackerApplication.java
-│   ├── src/main/resources/
-│   │   └── application.properties
-│   └── pom.xml
-│
-├── expense-frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   └── package.json
-│
-└── README.md
-🔌 API at a glance
-Base URL: http://localhost:9999/expense
+## 🛠️ Technology Stack
 
-  Method     Endpoint                       Purpose
-  GET      /getexpenses                 Get all expenses
-GET      /getexpense/{expenseId}      Get one expense
-GET      /getExpense/cat/{category}   Get expenses by category
-POST     /create                      Create an expense
-PUT      /update/{expenseId}          Update an expense
-DELETE   /del/{expenseId}             Delete an expense
-GET      /hello                       Check backend connectivity
-🚀 Run it locally
-Before you start
-Make sure you have Java 25, Node.js, and MySQL installed.
-1. Prepare the database
-Open MySQL and run:
-CREATE DATABASE IF NOT EXISTS batch81;
-Then open
-expensetracker-backend/src/main/resources/application.properties and
-configure your own MySQL username and password. The backend is
-configured to use port 9999 and Hibernate ddl-auto=update.
-server.port=9999
-spring.datasource.url=jdbc:mysql://localhost:3306/batch81
-spring.datasource.username=YOUR_MYSQL_USERNAME
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-spring.jpa.hibernate.ddl-auto=update
-Keep your real database credentials private. Do not commit passwords
-to GitHub.
+| Technology | Purpose |
+|---|---|
+| Java | Backend programming language |
+| Spring Boot | Backend application framework |
+| Spring Web | REST API development |
+| REST APIs | Communication between frontend and backend |
+| JavaScript | Frontend API integration |
+| Axios | HTTP requests |
 
-2. Start the backend
-cd expensetracker-backend
-.\mvnw.cmd spring-boot:run
-Backend address: http://localhost:9999
-3. Start the frontend
-Open a second terminal:
-cd expense-frontend
+## 🏗️ Application Architecture
+
+```text
+Frontend
+   |
+   | Axios HTTP Requests
+   v
+Spring Boot REST Controller
+   |
+   v
+Service Layer
+   |
+   v
+Expense Model
+```
+
+## 📂 Backend Package Structure
+
+```text
+com.gopi.expensetracker
+├── controller
+│   └── ExpenseController.java
+├── service
+│   └── ExpenseTrackerService.java
+└── model
+    └── ExpenseTracker.java
+```
+
+## 🔗 REST API Endpoints
+
+**Base URL:** `http://localhost:9121`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/expense/create` | Create an expense |
+| GET | `/expense/getExpenses` | Get all expenses |
+| GET | `/expense/getExpense/{expenseId}` | Get expense by ID |
+| GET | `/expense/getExpense/cat/{category}` | Filter by category |
+| PUT | `/expense/update/{expenseId}` | Update an expense |
+| DELETE | `/expense/del/{expenseId}` | Delete an expense |
+| GET | `/expense/hello` | Check controller response |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Java JDK compatible with the project's Spring Boot version
+- Maven or Gradle, depending on the project configuration
+- Node.js and npm
+
+### Backend Setup
+
+1. Clone the GitHub repository.
+2. Open the backend project in IntelliJ IDEA, Eclipse, or your preferred IDE.
+3. Install the project dependencies using its build tool.
+4. Run the Spring Boot application.
+5. Ensure the backend is running at `http://localhost:9121`.
+
+### Frontend Setup
+
+1. Open the frontend project folder.
+2. Install dependencies.
+
+```bash
 npm install
+```
+
+3. Start the development server using the script configured in `package.json`. For a Vite project, this is typically
+
+```bash
 npm run dev
-Open the local address shown by Vite --- usually
-http://localhost:5173.
+```
 
-Make sure the backend is running before using the dashboard.
-✅ Quick checks
-Run these commands from the relevant project folder:
+4. Open `http://localhost:5173` if the frontend is configured for that port.
 
-  Check                       Command
-  Backend tests               .\mvnw.cmd test
-Frontend lint               npm run lint
-Frontend production build   npm run build
-🎯 Why this project?
-ExpenseFlow is a practical full-stack project demonstrating how a modern
-React interface connects to a Spring Boot REST API and persists
-information in a relational database. It brings together CRUD
-operations, layered backend design, API integration, and data
-visualization in one application.
+## 📡 Testing the API
+
+Use Postman or a browser to test GET endpoints.
+
+**Get all expenses**
+
+```http
+GET http://localhost:9121/expense/getExpenses
+```
+
+**Get expense by ID**
+
+```http
+GET http://localhost:9121/expense/getExpense/5
+```
+
+**Filter by category**
+
+```http
+GET http://localhost:9121/expense/getExpense/cat/Food
+```
+
+## 🔄 Axios Integration
+
+The frontend communicates with the backend through Axios.
+
+```javascript
+import axios from "axios";
+
+const BASE_URL = "http://localhost:9121";
+
+export const createExpense = (expense) =>
+  axios.post(`${BASE_URL}/expense/create`, expense);
+
+export const getExpenses = () =>
+  axios.get(`${BASE_URL}/expense/getExpenses`);
+
+export const updateExpense = (expenseId, expense) =>
+  axios.put(`${BASE_URL}/expense/update/${expenseId}`, expense);
+```
+
+## 🌐 Local Configuration
+
+| Component | URL |
+|---|---|
+| Backend | `http://localhost:9121` |
+| Frontend | `http://localhost:5173` |
+
+The backend currently allows requests from `http://localhost:5173` through the `@CrossOrigin` annotation.
+
+## 📚 Learning Outcomes
+
+- Spring Boot application development
+- RESTful API design
+- CRUD operations
+- Dependency injection using `@Autowired`
+- Controller and service layer architecture
+- Request body and path variable handling
+- Frontend and backend communication
+- HTTP requests using Axios
+- Cross-Origin Resource Sharing (CORS)
+
+## 🔮 Future Improvements
+
+- User authentication and authorization
+- Monthly expense reports
+- Budget tracking
+- Expense charts and dashboards
+- Input validation and centralized exception handling
+- Automated API tests
+
+## 👨‍💻 Author
+
+**Gopi**
+
+Developed as a project to practice full-stack development and REST API integration.
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a star.
